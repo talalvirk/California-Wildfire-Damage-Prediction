@@ -1,16 +1,9 @@
-"""Stage 6 - Flask API for the wildfire building-damage model (Model 00)
 
-Run from the project root:
-    python backend\\app.py
-Endpoints:
-    GET  /health    -> service + model status
-    GET  /features  -> feature names and observed ranges (used by the Angular form)
-    POST /predict   -> JSON with all 21 features, returns the prediction
-"""
 from pathlib import Path
 import json
 import math
 
+from flask_cors import CORS
 import joblib
 import pandas as pd
 from flask import Flask, jsonify, request
@@ -21,6 +14,9 @@ META_PATH = BASE_DIR / "feature_metadata.json"
 
 app = Flask(__name__)
 
+CORS(app, resources={
+    r"/*": {"origins": ["http://localhost:4200"]}
+})
 bundle = joblib.load(MODEL_PATH)
 MODEL = bundle["pipeline"]
 FEATURES = bundle["features"]
@@ -114,4 +110,4 @@ def predict():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    app.run(host="0.0.0.0", port=5000, debug=False)

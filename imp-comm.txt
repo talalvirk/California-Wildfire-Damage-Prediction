@@ -1,0 +1,6 @@
+command for running :
+backend:
+  ng serve --proxy-config proxy.conf.json --open
+
+frontend:
+ python app.py

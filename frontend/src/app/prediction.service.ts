@@ -16,6 +16,6 @@ export class PredictionService {
   private http = inject(HttpClient);
 
   predict(payload: Record<string, number | null>): Observable<PredictionResponse> {
-    return this.http.post<PredictionResponse>('/api/predict', payload);
+    return this.http.post<PredictionResponse>('http://localhost:5000/predict', payload);
   }
 }
